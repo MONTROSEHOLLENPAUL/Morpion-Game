@@ -1,0 +1,189 @@
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+	  --bcgColor:#16213eeb;
+	  --colorTitle: #4cc9f0;
+	  --bcgBox: #1a1a2e;
+	  --colorPlayerX: #f72585;
+	  --colorPlayerO: #4cc9f0;
+	  --colorButton: #5d5d5d;
+	  --borderGame: 6px outset #cacaca;
+	  --BRadGame:6px;
+	  --colorNeon:#4cc9f0;
+	  --colorMagenta:#f72585;
+      }
+
+      body {
+        background: var(--bcgColor);
+		    color:white;
+      }
+
+      .container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .app {
+        box-shadow: 4px 2px 11px 1px #000000;
+        border: var(--borderGame);
+        /*height: 550px;*/
+        width: 470px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border-radius: var(--BRadGame);
+      }
+
+      .title {
+        text-align: center;
+        text-transform: capitalize;
+        color: var(--colorTitle);
+        text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+        font-size: 2.5rem;
+      }
+
+      .result {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.3rem;
+        color: white;
+        padding: 2px 4px;
+      }
+
+      #gameBoard {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 4px;
+      }
+
+      .box {
+        height: 30px;
+        width: 30px;
+        font-size: 1.2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--bcgBox);
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.2s;
+        border-radius: 3px;
+        border: 0.5px solid var(--colorNeon);
+        text-shadow: -1px 1px 0px var(--colorNeon);
+      }
+
+      .box:hover {
+        background: var(--colorNeon);
+        border: none;
+      }
+
+      .message {
+        color: var(--colorMagenta);
+        font-weight: bold;
+      }
+
+      .buttonOp {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 6px;
+        gap: 10px;
+      }
+
+      .buttonOp button {
+        font-size: 1.2rem;
+        border-radius: 8px;
+        border: none;
+        padding: 6px;
+        cursor: pointer;
+        color:var(--colorButton);
+        font-weight: bold;
+        min-width: 5rem;
+        text-transform: capitalize;
+      }
+
+      .buttonOp button:hover {
+        background: var(--colorNeon);
+        box-shadow: inset 0px 0px 6px 1px var(--colorNeon);
+        color: white;
+        transition: 0.5s ease-in-out;
+      }
+
+      .playerOWin {
+        background-color: var(--colorPlayerO);
+        text-shadow: -1px 1px 0px #494a4b00;
+      }
+
+      .playerXWin {
+        background-color: var(--colorPlayerX);
+        text-shadow: -1px 1px 0px #494a4b00;
+      }
+
+      /*----------------------------*/
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 99;
+        display: none;
+      }
+
+      .overlay.show {
+        display: block;
+      }
+
+      .messagePauseWin {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background-color: rgba(26, 26, 46, 0.95);
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        z-index: 100;
+        transition: transform 0.5s;
+        border: 3px solid var(--colorNeon);
+        max-width: 50%;
+        width: 250px;
+      }
+
+      .messagePauseWin h2 {
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+        color: var(--colorNeon);
+      }
+
+      .messagePauseWin p {
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+        line-height: 1.5;
+        color: white;
+      }
+
+      .messagePauseWin button {
+        background-color: var(--colorMagenta);
+        color: white;
+        padding: 6px;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .messagePauseWin.show {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      /*responsive*/
+      @media (max-width: 490px) {
+        .app {
+          transform: scale(0.85);
+        }
+      }
